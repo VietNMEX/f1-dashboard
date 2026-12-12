@@ -437,10 +437,13 @@ const ICONS = {
 const ymd = (d, tz) => fmt(d, tz, { year: "numeric", month: "2-digit", day: "2-digit" }).split("/").reverse().join("-");
 const dayDiff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400e3);
 const homeDay = (s) => s.t ? ymd(s.t, HOME_TZ) : null;
+/* The frame refreshes once a day at a time we can't control, so show the Brisbane date that
+   covers most of the next 24 hours: the date 12 hours from now. */
+const displayDay = () => ymd(new Date(NOW.getTime() + 12 * 3600e3), HOME_TZ);
 
 function countdownHtml(race) {
   const start = raceStart(race), tz = race.circuit.tz;
-  const today = ymd(NOW, HOME_TZ);
+  const today = displayDay();
   const lo = `<div class="lo">
       <div class="cap">Lights out</div>
       <div class="lo-row"><span class="cap">Local</span><span class="t">${wd(start, tz)} ${hm(start, tz)}</span></div>
@@ -453,7 +456,7 @@ function countdownHtml(race) {
   if (inWeekend) {
     const todays = race.sessions.filter(s => homeDay(s) === today);
     const list = todays.length
-      ? todays.map(s => `<div class="today-row"><span>${hm(s.t, HOME_TZ)}</span>${s.name.toUpperCase()}</div>`).join("")
+      ? todays.map(s => `<div class="today-row"${todays.length > 2 ? ' style="font-size:40px"' : ""}><span>${hm(s.t, HOME_TZ)}</span>${s.name.toUpperCase()}</div>`).join("")
       : `<div class="num-sm" style="font-size:72px">NO SESSIONS</div>`;
     return `<div style="min-width:0"><div class="cap" style="color:#FF0000;margin-bottom:10px">Race weekend · today in ${HOME_LABEL}</div>${list}</div>${lo}`;
   }
@@ -485,7 +488,7 @@ function render(races, source) {
   ];
 
   const ref = raceStart(race);
-  const today = ymd(NOW, HOME_TZ);
+  const today = displayDay();
   let nextMarked = false;
   const rows = race.sessions.map(s => {
     const d = homeDay(s);
