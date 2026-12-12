@@ -27,21 +27,30 @@
   .hdr .bg { position: absolute; left: 0; top: 0; width: 1200px; height: 352px; object-fit: cover; display: none; }
   .hdr .inner { position: absolute; left: var(--pad); right: var(--pad); top: 40px; bottom: 56px; display: flex; flex-direction: column; }
   .flag { height: 84px; width: auto; border: 4px solid var(--w); outline: 3px solid var(--k); display: none; margin-left: 18px; }
-  .panel { background: var(--k); color: var(--w); }
+  .panel { background: var(--k); color: var(--w); text-shadow: none; }
+  .shade { position: absolute; left: 0; top: 0; width: 1200px; height: 352px;
+           background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.75) 100%); display: none; }
+  .hdr .inner { text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 3px 0 #000, 0 -3px 0 #000, 3px 0 0 #000, -3px 0 0 #000; }
+  .hdr .gp { text-shadow: -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000, 4px 4px 0 #000, 0 5px 0 #000, 0 -5px 0 #000, 5px 0 0 #000, -5px 0 0 #000, 6px 6px 0 #000; }
+  .hdr .rnd { text-shadow: none; }
   .hdr::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px;
     background: conic-gradient(var(--k) 25%, var(--w) 0 50%, var(--k) 0 75%, var(--w) 0) 0 0 / 24px 24px; }
   .hdr::before { content: ""; position: absolute; left: 0; right: 0; bottom: 24px; height: 8px; background: var(--r); }
   .hdr-top { display: flex; align-items: flex-start; gap: 0; }
   .rnd { background: var(--r); color: var(--w); font-family: "BC"; font-weight: 800; font-size: 30px; letter-spacing: 2px; padding: 6px 14px 3px; }
   .season { font-size: 22px; padding: 10px 16px 8px; }
-  .tag { margin-left: auto; align-self: flex-start; background: var(--k); border: 3px solid var(--w); font-family: "BC"; font-weight: 700; font-size: 26px; letter-spacing: 4px; padding: 3px 14px 1px; }
+  .tag { margin-left: auto; align-self: flex-start; background: var(--k); text-shadow: none; border: 3px solid var(--w); font-family: "BC"; font-weight: 700; font-size: 26px; letter-spacing: 4px; padding: 3px 14px 1px; }
   .gp-wrap { margin-top: auto; }
-  .gp { display: inline-block; max-width: 100%; overflow: hidden; background: var(--k); padding: 14px 22px 4px; margin-left: -22px; font-family: "BC"; font-weight: 800; font-size: 108px; line-height: 0.95; text-transform: uppercase; white-space: nowrap; letter-spacing: -0.5px; }
-  .sub { display: flex; font-size: 28px; font-weight: 500; white-space: nowrap; background: var(--k); padding: 8px 22px 10px; margin-left: -22px; margin-right: -22px; }
+  .gp { display: inline-block; max-width: calc(100% + 16px); overflow: hidden; padding: 14px 8px 4px; margin-left: -8px; font-family: "BC"; font-weight: 800; font-size: 108px; line-height: 0.95; text-transform: uppercase; white-space: nowrap; letter-spacing: -0.5px; }
+  .sub { display: flex; font-size: 28px; font-weight: 500; white-space: nowrap; padding: 4px 0 6px; font-weight: 600; }
   .sub .dates { margin-left: auto; font-weight: 700; }
 
   /* Countdown */
-  .cd { height: 200px; display: flex; align-items: center; padding: 0 var(--pad); border-bottom: 3px solid var(--k); }
+  .cd { height: 200px; display: flex; align-items: center; padding: 0 var(--pad); color: var(--k); border-bottom: 3px solid var(--k); position: relative; overflow: hidden; }
+  .cd > * { position: relative; z-index: 1; }
+  .cd .cdbg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center 70%; opacity: 0.16; filter: grayscale(1) contrast(1.3); }
+  .cd .speed { position: absolute; right: -40px; top: 0; bottom: 0; width: 560px; z-index: 0;
+    background: repeating-linear-gradient(115deg, transparent 0 26px, rgba(255,0,0,0.10) 26px 34px); }
   .num { font-family: "BC"; font-weight: 800; font-size: 196px; line-height: 0.8; letter-spacing: -4px; }
   .unit { margin-left: 22px; align-self: center; }
   .unit .u1 { font-family: "BC"; font-weight: 800; font-size: 64px; line-height: 0.9; }
@@ -59,29 +68,51 @@
 
   /* Track + stats */
   .mid { height: 410px; display: flex; border-bottom: 3px solid var(--k); }
-  .trk { flex: 1; padding: 30px 20px 30px var(--pad); position: relative; }
+  .trk { flex: 1; padding: 30px 20px 30px var(--pad); position: relative; color: var(--w); z-index: 1; }
+  .mid { position: relative; color: var(--w);
+    background:
+      radial-gradient(ellipse at 40% 55%, rgba(60,60,60,0.0) 0%, rgba(0,0,0,0.55) 85%),
+      repeating-linear-gradient(45deg, #1a1a1a 0 6px, #2c2c2c 6px 12px), #1f1f1f; }
+  .mid::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: repeating-linear-gradient(-45deg, rgba(0,0,0,0.35) 0 6px, transparent 6px 12px); }
+  .mid.has-photo::after { display: none; }
+  .trk > * { position: relative; z-index: 1; }
+  .mid .tbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.45) saturate(1.2); display: none; }
+  .trk .credit { position: absolute; left: var(--pad); bottom: 14px; z-index: 2; color: var(--w); font-size: 13px; font-weight: 500; letter-spacing: 0.5px; opacity: 0.9; white-space: nowrap; max-width: 700px; overflow: hidden; text-overflow: ellipsis; }
   .trk .cap { position: absolute; left: var(--pad); top: 30px; }
   .trk svg { width: 100%; height: 100%; }
-  .stats { width: 330px; border-left: 3px solid var(--k); display: flex; flex-direction: column; }
-  .stat { flex: 1; padding: 0 var(--pad) 0 30px; display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-content: center; border-bottom: 2px solid var(--k); }
+  .stats { width: 330px; display: flex; flex-direction: column; position: relative; z-index: 1; background: rgba(0,0,0,0.62); border-left: 6px solid var(--r); padding: 6px 0; }
+  .stat { flex: 1; padding: 0 var(--pad) 0 34px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.35); }
   .stat:last-child { border-bottom: none; }
-  .stat .v { font-family: "BC"; font-weight: 800; font-size: 50px; line-height: 1; grid-column: 2; }
-  .stat .ic { grid-row: 1 / span 2; align-self: center; width: 52px; height: 52px; }
-  .stat .v small { font-size: 28px; font-weight: 700; margin-left: 4px; }
-  .stat .cap { font-size: 16px; margin-bottom: 2px; grid-column: 2; letter-spacing: 2.5px; }
+  .stat .v { font-family: "BC"; font-weight: 800; font-size: 44px; line-height: 0.95; color: var(--w); }
+  .stat .v small { font-size: 24px; font-weight: 700; margin-left: 4px; }
+  .stat .cap { font-size: 14px; margin-bottom: 6px; letter-spacing: 3px; color: var(--w); opacity: 0.85; }
 
   /* Schedule */
-  .sch { flex: 1; padding: 22px var(--pad) 0; }
-  .sch-h { display: flex; align-items: center; padding: 0 0 12px; border-bottom: 3px solid var(--k); }
+  .sch { flex: 1; padding: 22px var(--pad) 0; position: relative; overflow: hidden; }
+  .sch > * { position: relative; z-index: 1; }
+  .sch .wm { position: absolute; right: -60px; top: 40px; height: 360px; width: auto; opacity: 0.10; z-index: 0; transform: rotate(-8deg); display: none; }
+  .sch-h { display: flex; align-items: center; padding: 0 0 12px; border-bottom: 4px solid var(--r); }
+  .sch-h .cap { color: var(--k); }
+  .sch-h .cap.col { color: var(--r); }
   .sch-h .cap:first-child { width: 370px; }
-  .sch-h .col { width: 265px; }
-  .row { display: flex; align-items: center; height: 66px; border-bottom: 2px solid var(--k); position: relative; }
+  .sch-h .col { width: 265px; padding-left: 72px; white-space: nowrap; overflow: visible; }
+  .row { display: flex; align-items: center; height: 66px; border-bottom: 1px solid var(--k); position: relative; }
   .row:last-child { border-bottom: none; }
   .row .s { width: 370px; white-space: nowrap; font-family: "BC"; font-weight: 700; font-size: 38px; text-transform: uppercase; letter-spacing: 0.5px; padding-left: 30px; position: relative; }
   .row .s::before { content: ""; position: absolute; left: 0; top: -4px; width: 14px; height: 44px; background: var(--sc); outline: 2px solid var(--k); outline-offset: -2px; }
   .row .t { width: 265px; font-family: "BC"; font-weight: 600; font-size: 38px; }
   .row .t.home { font-weight: 800; }
-  .row .t .d { display: inline-block; width: 70px; }
+  .row .t .d { display: inline-block; width: 58px; margin-right: 14px; text-align: center; font-family: "BC"; font-weight: 800; font-size: 20px; letter-spacing: 1.5px;
+      background: var(--k); color: var(--w); padding: 3px 0 1px; transform: skewX(-14deg); vertical-align: 8px; }
+  .row .t .d.empty, .row.next .t .d.empty { background: none; }
+  .row .t { white-space: nowrap; }
+  .row.next { background: var(--k); color: var(--w); }
+  .row.next .s, .row.next .t { color: var(--w); }
+  .row.next .t .d { background: var(--w); color: var(--k); }
+  .row.next .pill.next { background: var(--r); }
+  .row.next.race .s { color: var(--r); }
+  .row { padding-right: 14px; }
   .row .st { margin-left: auto; }
   .row.race .s { color: var(--r); }
   
@@ -90,26 +121,28 @@
   .pill.done { border: 2px solid var(--k); }
   .tbc { font-weight: 600; letter-spacing: 1px; }
 
-  .ctype { margin-left: 14px; padding: 5px 10px 3px; font-size: 15px; letter-spacing: 2px; border: 2px solid var(--k); }
+  .ctype { margin-left: 14px; padding: 5px 10px 3px; font-size: 15px; letter-spacing: 2px; border: 2px solid var(--w); }
   .ctype.st { background: var(--b); color: var(--w); border-color: var(--b); }
   .ctype.pm { background: var(--g); color: var(--k); }
 
   /* Season strip */
-  .season-strip { height: 170px; border-top: 3px solid var(--k); padding: 18px var(--pad) 0; }
-  .ss-h { display: flex; align-items: center; gap: 22px; margin-bottom: 12px; }
+  .season-strip { height: 170px; padding: 16px var(--pad) 0; color: var(--w);
+    background: repeating-linear-gradient(45deg, #161616 0 5px, #222222 5px 10px), #1b1b1b; border-top: 4px solid var(--r); }
+  .ss-h { display: flex; align-items: center; gap: 20px; margin-bottom: 12px; }
   .ss-h .nx { font-family: "BC"; font-weight: 700; font-size: 30px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ss-h .r { color: var(--r); }
   .legend { margin-left: auto; display: flex; gap: 16px; align-items: center; white-space: nowrap; }
-  .legend i { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--k); vertical-align: -3px; margin-right: 6px; }
-  .legend .cap { font-size: 14px; letter-spacing: 2px; }
-  .blocks { display: flex; gap: 4px; }
-  .blk { flex: 1; height: 58px; border: 2px solid var(--k); display: flex; align-items: center; justify-content: center;
-         font-family: "BC"; font-weight: 700; font-size: 19px; letter-spacing: 0.5px; }
-  .blk.done { background: var(--k); color: var(--w); }
-  .blk.spr { background: var(--y); }
-  .blk.cur { background: var(--r); color: var(--w); border-color: var(--r); font-weight: 800; }
-  .ss-f { display: flex; margin-top: 10px; }
-  .ss-f .upd { margin-left: auto; font-size: 14px; }
+  .legend .cap { font-size: 13px; letter-spacing: 2px; color: var(--w); }
+  .legend i { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; font-style: normal; }
+  .blocks { display: flex; gap: 3px; }
+  .blk { flex: 1; height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
+         font-family: "BC"; font-weight: 700; font-size: 17px; letter-spacing: 0.5px; color: var(--w); border: 2px solid transparent; }
+  .blk .fl { width: 34px; height: 23px; object-fit: cover; outline: 1px solid rgba(255,255,255,0.6); margin-bottom: 5px; background: #444; }
+  .blk.done { opacity: 0.38; }
+  .blk.cur { border-color: var(--r); background: rgba(255,0,0,0.18); color: var(--w); }
+  .blk .sb { position: absolute; top: -2px; right: -2px; background: var(--y); color: var(--k); font-size: 12px; font-weight: 800; padding: 1px 3px 0; line-height: 1.1; }
+  .ss-f { display: flex; margin-top: 8px; }
+  .ss-f .upd { margin-left: auto; font-size: 13px; color: var(--w); opacity: 0.8; }
 
   /* Footer */
   .ftr-unused { height: 96px; display: flex; align-items: center; padding: 0 var(--pad); border-top: 3px solid var(--k); }
@@ -175,10 +208,10 @@ const code = (r) => CODES[r.circuit.id] || (r.country || "").slice(0, 3).toUpper
 /* City photo (lead photo of a Wikipedia article) and national flag (Wikimedia Commons) */
 const PLACE = {
   "bh-2002": ["Manama", "Bahrain"], "sa-2021": ["Jeddah", "Saudi_Arabia"], "au-1953": ["Melbourne", "Australia"],
-  "jp-1962": ["Suzuka_International_Racing_Course", "Japan"], "cn-2004": ["Shanghai", "the_People's_Republic_of_China"],
+  "jp-1962": ["Mie_Prefecture", "Japan"], "cn-2004": ["Shanghai", "the_People's_Republic_of_China"],
   "us-2022": ["Miami", "the_United_States"], "ca-1978": ["Montreal", "Canada"], "mc-1929": ["Monte_Carlo", "Monaco"],
-  "pt-2008": ["Portimão", "Portugal"], "gb-1948": ["Silverstone_Circuit", "the_United_Kingdom"], "at-1969": ["Red_Bull_Ring", "Austria"],
-  "be-1925": ["Circuit_de_Spa-Francorchamps", "Belgium"], "hu-1986": ["Budapest", "Hungary"], "it-1922": ["Monza_Circuit", "Italy"],
+  "pt-2008": ["Portimão", "Portugal"], "gb-1948": ["Northamptonshire", "the_United_Kingdom"], "at-1969": ["Spielberg,_Styria", "Austria"],
+  "be-1925": ["Spa,_Belgium", "Belgium"], "hu-1986": ["Budapest", "Hungary"], "it-1922": ["Milan", "Italy"],
   "es-2026": ["Madrid", "Spain"], "es-1991": ["Barcelona", "Spain"], "nl-1948": ["Zandvoort", "the_Netherlands"],
   "az-2016": ["Baku", "Azerbaijan"], "tr-2005": ["Istanbul", "Turkey"], "sg-2008": ["Marina_Bay,_Singapore", "Singapore"],
   "us-2012": ["Austin,_Texas", "the_United_States"], "mx-1962": ["Mexico_City", "Mexico"], "br-1940": ["São_Paulo", "Brazil"],
@@ -186,6 +219,11 @@ const PLACE = {
   "it-1953": ["Imola", "Italy"]
 };
 const FILEPATH = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+const flagImg = (r) => {
+  const p = PLACE[r.circuit && r.circuit.id];
+  if (!p || params.has("noimg")) return '<span class="fl"></span>';
+  return `<img class="fl" alt="" src="${FILEPATH + encodeURIComponent("Flag_of_" + p[1] + ".svg") + "?width=120"}" onerror="this.style.visibility='hidden'">`;
+};
 function loadImages(c) {
   if (params.has("noimg")) return;
   const place = PLACE[c.id];
@@ -193,16 +231,66 @@ function loadImages(c) {
   const flag = document.getElementById("flag");
   flag.onload = () => { flag.style.display = "block"; };
   flag.src = FILEPATH + encodeURIComponent("Flag_of_" + place[1] + ".svg") + "?width=240";
+  const wm = document.getElementById("wm");
+  wm.onload = () => { wm.style.display = "block"; };
+  wm.src = FILEPATH + encodeURIComponent("Flag_of_" + place[1] + ".svg") + "?width=960";
   fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(place[0]))
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(j => {
       const src = (j.originalimage || j.thumbnail || {}).source || "";
       if (!/\.(jpe?g)$/i.test(src.split("?")[0])) return;          /* photos only: skip maps, flags, coats of arms */
-      const file = decodeURIComponent(src.split("/").pop());
       const bg = document.getElementById("bg");
-      bg.onload = () => { bg.style.display = "block"; };
-      bg.src = FILEPATH + encodeURIComponent(file) + "?width=1600";
+      bg.onload = () => { bg.style.display = "block"; document.getElementById("shade").style.display = "block"; };
+      bg.src = src;
+      document.getElementById("cdbg").style.backgroundImage = "url(\"" + src + "\")";
     }).catch(() => {});
+}
+
+/* Circuit photos: hand-picked free-licence images from each circuit's Wikipedia article (Wikimedia Commons) */
+const CIRCUIT_PHOTO = {
+  "bh-2002": ["Bahrain_International_Circuit", "File:Bahrain_International_Circuit_back_straight"],
+  "au-1953": ["Albert_Park_Circuit", "File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck)"],
+  "jp-1962": ["Suzuka_International_Racing_Course", "File:F1_2014_JAP_Lewis_Hamilton_4968"],
+  "cn-2004": ["Shanghai_International_Circuit", "File:Shanghai_Circuit_Main_Grandstand"],
+  "us-2022": ["Miami_International_Autodrome", "File:Miami_Grand_Prix_startfinish"],
+  "ca-1978": ["Circuit_Gilles_Villeneuve", "File:Circuit_Gilles_Villeneuve_in_2026"],
+  "mc-1929": ["Circuit_de_Monaco", "File:Circuit_de_Monaco,_April_1,_2018_SkySat"],
+  "pt-2008": ["Algarve_International_Circuit", "File:Autódromo_Internacional_do_Algarve"],
+  "gb-1948": ["Silverstone_Circuit", "File:Johnny_Herbert_1995_Britain"],
+  "at-1969": ["Red_Bull_Ring", "File:Luftaufnahme_(c)Red_Bull_Ring"],
+  "be-1925": ["Circuit_de_Spa-Francorchamps", "File:Francorchamps01"],
+  "it-1922": ["Monza_Circuit", "File:Monza_banking_2003"],
+  "az-2016": ["Baku_City_Circuit", "File:Baku_City_Circuit,_April_9,_2018_SkySat"],
+  "tr-2005": ["Istanbul_Park", "File:Istanbul_Park_aerial"],
+  "sg-2008": ["Marina_Bay_Street_Circuit", "File:Pit_building_2014_Singapore"],
+  "us-2012": ["Circuit_of_the_Americas", "File:2012_USA_GP_circuit_panorama"],
+  "mx-1962": ["Autódromo_Hermanos_Rodríguez", "File:Grand-Am_Rolex_Series_Mexico_2008"],
+  "br-1940": ["Interlagos_Circuit", "File:Michael_Schumacher_2006_Brazil_last_overtaking"],
+  "us-2023": ["Las_Vegas_Strip_Circuit", "File:2024_Las_Vegas_Grand_Prix_at_the_Sphere"],
+  "qa-2004": ["Lusail_International_Circuit", "File:Qatar_MotoGP_2010"],
+  "ae-2009": ["Yas_Marina_Circuit", "File:YasMarina2"]
+};
+async function loadCircuitPhoto(c) {
+  const cp = CIRCUIT_PHOTO[c.id];
+  if (!cp) return;
+  const ml = await (await fetch("https://en.wikipedia.org/api/rest_v1/page/media-list/" + encodeURIComponent(cp[0]))).json();
+  const item = (ml.items || []).find(i => i.title && i.title.normalize("NFC").startsWith(cp[1].normalize("NFC")));
+  if (!item) return;
+  const q = new URLSearchParams({ action: "query", titles: item.title, prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "1280", format: "json", origin: "*" });
+  const j = await (await fetch("https://commons.wikimedia.org/w/api.php" + String.fromCharCode(63) + q.toString())).json();
+  const ii = (Object.values(j.query.pages)[0].imageinfo || [])[0];
+  if (!ii) return;
+  const md = ii.extmetadata || {};
+  const tmp = document.createElement("div"); tmp.innerHTML = (md.Artist || {}).value || "";
+  const artist = tmp.textContent.trim().replace(/\s+/g, " ");
+  const lic = (md.LicenseShortName || {}).value || "";
+  const img = document.getElementById("tbg");
+  img.onload = () => {
+    img.style.display = "block";
+    img.parentElement.classList.add("has-photo");
+    document.getElementById("credit").textContent = "Photo: " + (artist ? artist + " · " : "") + "Wikimedia Commons" + (lic ? " · " + lic : "");
+  };
+  img.src = ii.thumburl || ii.url;
 }
 
 /* ---------- circuit matching ---------- */
@@ -322,9 +410,11 @@ function trackSvg(c, W, H) {
   const side = ((sx - mx) * nx + (sy - my) * ny) > 0 ? 1 : -1;
   const ax = sx + nx * side * 42, ay = sy + ny * side * 42;
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-    <path d="${d}" fill="none" stroke="#FF0000" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+    <path d="${d}" fill="none" stroke="#FF0000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)" opacity="0.9"/>
+    <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
     <g transform="translate(${sx.toFixed(1)},${sy.toFixed(1)}) rotate(${deg.toFixed(1)})">
-      <rect x="-9" y="-24" width="18" height="48" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+      <rect x="-9" y="-24" width="18" height="48" fill="#FFFFFF" stroke="#FF0000" stroke-width="4"/>
       <rect x="-9" y="-24" width="9" height="12" fill="#000000"/><rect x="0" y="-12" width="9" height="12" fill="#000000"/>
       <rect x="-9" y="0" width="9" height="12" fill="#000000"/><rect x="0" y="12" width="9" height="12" fill="#000000"/>
     </g>
@@ -402,17 +492,17 @@ function render(races, source) {
     const isToday = d === today;
     let st = "", cls = s.k === "R" ? "race" : "";
     if (done) st = '<span class="pill done">DONE</span>';
-    else if (isToday) { st = '<span class="pill next">TODAY</span>'; nextMarked = true; }
-    else if (!nextMarked) { st = '<span class="pill next">NEXT</span>'; nextMarked = true; }
+    else if (isToday) { st = '<span class="pill next">TODAY</span>'; cls += " next"; nextMarked = true; }
+    else if (!nextMarked) { st = '<span class="pill next">NEXT</span>'; cls += " next"; nextMarked = true; }
     const cell = (tzz, home) => s.t
       ? `<span class="d">${wd(s.t, tzz)}</span>${hm(s.t, tzz)}`
-      : `<span class="d">${home ? "" : dayName(s.day)}</span><span class="tbc">TBC</span>`;
+      : `<span class="d${home ? " empty" : ""}">${home ? "" : dayName(s.day)}</span><span class="tbc">TBC</span>`;
     return `<div class="row ${cls}" style="--sc:${SESSION_COLOUR[s.k]}"><div class="s">${s.name}</div><div class="t">${cell(tz, false)}</div><div class="t home">${cell(HOME_TZ, true)}</div><div class="st">${st}</div></div>`;
   }).join("");
 
   root.innerHTML = `
   <div class="hdr">
-    <img class="bg" id="bg" alt="">
+    <img class="bg" id="bg" alt=""><div class="shade" id="shade"></div>
     <div class="inner">
       <div class="hdr-top">
         <span class="rnd">ROUND ${String(race.round).padStart(2, "0")}</span>
@@ -426,12 +516,13 @@ function render(races, source) {
       </div>
     </div>
   </div>
-  <div class="cd">${countdownHtml(race)}</div>
+  <div class="cd"><div class="cdbg" id="cdbg"></div>${countdownHtml(race)}</div>
   <div class="mid">
-    <div class="trk"><div class="cap">Circuit <span class="ctype ${STREET.has(c.id) ? "st" : "pm"}">${STREET.has(c.id) ? "Street circuit" : "Permanent circuit"}</span></div>${trackSvg(c.pts ? c : null, 806, 360)}</div>
-    <div class="stats">${stats.map(([k, v, ic]) => `<div class="stat">${ic}<div class="cap">${k}</div><div class="v">${v}</div></div>`).join("")}</div>
+    <img class="tbg" id="tbg" alt=""><div class="trk"><div class="credit" id="credit"></div><div class="cap">Circuit <span class="ctype ${STREET.has(c.id) ? "st" : "pm"}">${STREET.has(c.id) ? "Street circuit" : "Permanent circuit"}</span></div>${trackSvg(c.pts ? c : null, 806, 360)}</div>
+    <div class="stats">${stats.map(([k, v]) => `<div class="stat"><div class="cap">${k}</div><div class="v">${v}</div></div>`).join("")}</div>
   </div>
   <div class="sch">
+    <img class="wm" id="wm" alt="">
     <div class="sch-h">
       <span class="cap">Weekend schedule</span>
       <span class="cap col">Local (${tzAbbr(ref, tz)})</span>
@@ -443,13 +534,14 @@ function render(races, source) {
     <div class="ss-h">
       <span class="cap r">Next round</span>
       <span class="nx">${next ? `${next.name} · ${shortDate(next.date)}` : "End of season"}</span>
-      <span class="legend"><span class="cap"><i style="background:#000000"></i>Done</span><span class="cap"><i style="background:#FF0000;border-color:#FF0000"></i>This round</span><span class="cap"><i style="background:#FFFF00"></i>Sprint</span></span>
+      <span class="legend"><span class="cap"><i style="border:2px solid #FF0000"></i>This round</span><span class="cap"><i style="background:#FFFF00;color:#000;font:800 12px BC;text-align:center;line-height:17px">S</i>Sprint</span></span>
     </div>
-    <div class="blocks">${season.map(r => `<div class="blk ${r === race ? "cur" : isOver(r) ? "done" : r.sprint ? "spr" : ""}">${code(r)}</div>`).join("")}</div>
+    <div class="blocks">${season.map(r => `<div class="blk ${r === race ? "cur" : isOver(r) ? "done" : ""}">${flagImg(r)}<span>${code(r)}</span>${r.sprint ? '<span class="sb">S</span>' : ""}</div>`).join("")}</div>
     <div class="ss-f"><span class="cap upd">Updated ${wd(NOW, HOME_TZ)} ${hm(NOW, HOME_TZ)} ${tzAbbr(NOW, HOME_TZ)}${source === "fallback" ? " · backup data" : ""}</span></div>
   </div>`;
 
   loadImages(c);
+  if (!params.has("noimg")) loadCircuitPhoto(c).catch(() => {});
 
   /* fit long names */
   const fit = (el, min) => { let fs = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > el.clientWidth && fs > min) { fs -= 2; el.style.fontSize = fs + "px"; } };
