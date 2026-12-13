@@ -46,9 +46,8 @@
   .sub .dates { margin-left: auto; font-weight: 700; }
 
   /* Countdown */
-  .cd { height: 200px; display: flex; align-items: center; padding: 0 var(--pad); color: var(--k); border-bottom: 3px solid var(--k); position: relative; overflow: hidden; }
+  .cd { height: 200px; display: flex; align-items: center; padding: 0 var(--pad); background: var(--w); color: var(--k); border-bottom: 3px solid var(--k); position: relative; overflow: hidden; }
   .cd > * { position: relative; z-index: 1; }
-  .cd .cdbg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center 70%; opacity: 0.16; filter: grayscale(1) contrast(1.3); }
   .cd .speed { position: absolute; right: -40px; top: 0; bottom: 0; width: 560px; z-index: 0;
     background: repeating-linear-gradient(115deg, transparent 0 26px, rgba(255,0,0,0.10) 26px 34px); }
   .num { font-family: "BC"; font-weight: 800; font-size: 196px; line-height: 0.8; letter-spacing: -4px; }
@@ -243,7 +242,6 @@ function loadImages(c) {
       const bg = document.getElementById("bg");
       bg.onload = () => { bg.style.display = "block"; document.getElementById("shade").style.display = "block"; };
       bg.src = src;
-      document.getElementById("cdbg").style.backgroundImage = "url(\"" + src + "\")";
     }).catch(() => {});
 }
 
@@ -520,7 +518,7 @@ function render(races, source) {
       </div>
     </div>
   </div>
-  <div class="cd"><div class="cdbg" id="cdbg"></div>${countdownHtml(race)}</div>
+  <div class="cd">${countdownHtml(race)}</div>
   <div class="mid">
     <img class="tbg" id="tbg" alt=""><div class="trk"><div class="credit" id="credit"></div><div class="cap">Circuit <span class="ctype ${STREET.has(c.id) ? "st" : "pm"}">${STREET.has(c.id) ? "Street circuit" : "Permanent circuit"}</span></div>${trackSvg(c.pts ? c : null, 806, 360)}</div>
     <div class="stats">${stats.map(([k, v]) => `<div class="stat"><div class="cap">${k}</div><div class="v">${v}</div></div>`).join("")}</div>
